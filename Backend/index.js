@@ -3,6 +3,7 @@ import { Client, GatewayIntentBits } from "discord.js";
 
 dotenv.config();
 
+// Create a new instance of the Discord client with the necessary intents
 const client = new Client({
     intents: [
         GatewayIntentBits.Guilds,
