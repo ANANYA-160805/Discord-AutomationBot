@@ -17,12 +17,17 @@ client.once("clientReady", () => {
 });
 
 client.on("messageCreate", (message) => {
+    const attachments = message.attachments;
    
     const isBot = message.author.bot;
 
     if(isBot) return;
 
     message.reply("Hello! I am a bot and I received your message. How can I assist you today");
+
+    attachments.forEach((attachment) => {
+        console.log(`Attachment URL: ${attachment.url}`);
+    });
 });
 
 client.login(process.env.DISCORD_BOT_TOKEN);
